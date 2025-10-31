@@ -1,22 +1,43 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <windows.h>
 
-int Recursive(int kyuuryou, int time, int  kotei) {
-	if (kyuuryou >= kotei) {
-		printf("%d時間働くと儲かる", time);
-		return time;
-	}
-	printf("%d　%d\n", kyuuryou, kotei);
-	kyuuryou = kyuuryou *2 - 50;
+typedef void (*Callback)(int result);
 
-	return (Recursive(kyuuryou, ++time, kotei+=1226));
+int roll_dice() {
+    return  rand() % 6 + 1;
+}
+void judge_result(int result) {
+   
+    int input;
+
+    printf("半(1)か丁(0)か\n");
+    scanf_s("%d", &input);
+
+    printf("判定中...\n");
+
+    Sleep(3000);
+
+    if ((result % 2 == 1 && input == 1) || (result % 2 == 0 && input == 0)) {
+        printf("正解\n");
+    }
+    else {
+        printf("不正解\n");
+    }
+
+    printf("サイコロの目は%d\n", result);
 }
 
-
+// メイン関数
 int main() {
-	int saiki = 100;
-	int ippan = 1226;
-	int time = 0;
-	int result = Recursive(saiki, time, ippan);
 
-	return 0;
+    srand((int)time(NULL));
+
+    int dice_result = roll_dice();
+
+    Callback callback = judge_result;
+
+	judge_result(dice_result);
+    return 0;
 }
