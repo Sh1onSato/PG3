@@ -1,43 +1,61 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-#include <windows.h>
+#include <iostream>
+using namespace std;
 
-typedef void (*Callback)(int result);
+class Enemy {
+public:
+    void Update();   // 状態の更新
 
-int roll_dice() {
-    return  rand() % 6 + 1;
+    void Approach(); // 接近
+    void Attack();   // 攻撃
+    void Retreat();  // 離脱
+
+    // 関数ポインタテーブル
+    static void (Enemy::* table[])();
+
+private:
+    int index = 0; // 関数テーブルのインデックス
+};
+
+void Enemy::Approach() {
+    cout << "敵が接近！" << endl;
 }
-void judge_result(int result) {
-   
+
+void Enemy::Attack() {
+    cout << "敵が攻撃！" << endl;
+}
+
+void Enemy::Retreat() {
+    cout << "敵が離脱！" << endl;
+}
+
+void Enemy::Update() {
+
+    // 関数テーブルから関数を実行
+    (this->*table[index])();
+
+    cout << "次の状態に移行 (0: はい、 他: いいえ)";
     int input;
+    cin >> input;
 
-    printf("半(1)か丁(0)か\n");
-    scanf_s("%d", &input);
-
-    printf("判定中...\n");
-
-    Sleep(3000);
-
-    if ((result % 2 == 1 && input == 1) || (result % 2 == 0 && input == 0)) {
-        printf("正解\n");
+    if (input == 0) {
+        index = (index + 1) % 3;
     }
-    else {
-        printf("不正解\n");
-    }
-
-    printf("サイコロの目は%d\n", result);
 }
 
-// メイン関数
+// メンバ関数ポインタテーブル
+void (Enemy::* Enemy::table[])() = {
+    &Enemy::Approach, // インデックス0
+    &Enemy::Attack,   // インデックス1
+    &Enemy::Retreat   // インデックス2
+};
+
 int main() {
 
-    srand((int)time(NULL));
+    Enemy enemy;
 
-    int dice_result = roll_dice();
+    while (1) {
+		enemy.Update();
+    }
 
-    Callback callback = judge_result;
-
-	judge_result(dice_result);
     return 0;
 }
