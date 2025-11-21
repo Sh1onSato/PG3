@@ -1,61 +1,26 @@
-#include <iostream>
-using namespace std;
+#include <stdio.h>
+#include "IShape.h"
+#include "Circle.h"
+#include "Rectangle.h"
 
-class Enemy {
-public:
-    void Update();   // 状態の更新
+int main(void) {
 
-    void Approach(); // 接近
-    void Attack();   // 攻撃
-    void Retreat();  // 離脱
+	IShape* shape[2];
 
-    // 関数ポインタテーブル
-    static void (Enemy::* table[])();
+	shape[0] = new Circle;
+	shape[1] = new Rectangle;
 
-private:
-    int index = 0; // 関数テーブルのインデックス
-};
+	printf("円の半径:4\n短形の底辺:2\n短形の高さ:3\n");
 
-void Enemy::Approach() {
-    cout << "敵が接近！" << endl;
-}
+	//面積を計算
+	for (int i = 0; i < 2; i++)
+		shape[i]->Size();
 
-void Enemy::Attack() {
-    cout << "敵が攻撃！" << endl;
-}
+	printf("\n");
 
-void Enemy::Retreat() {
-    cout << "敵が離脱！" << endl;
-}
+	//面積を画面に表示
+	for (int i = 0; i < 2; i++)
+		shape[i]->Draw();
 
-void Enemy::Update() {
-
-    // 関数テーブルから関数を実行
-    (this->*table[index])();
-
-    cout << "次の状態に移行 (0: はい、 他: いいえ)";
-    int input;
-    cin >> input;
-
-    if (input == 0) {
-        index = (index + 1) % 3;
-    }
-}
-
-// メンバ関数ポインタテーブル
-void (Enemy::* Enemy::table[])() = {
-    &Enemy::Approach, // インデックス0
-    &Enemy::Attack,   // インデックス1
-    &Enemy::Retreat   // インデックス2
-};
-
-int main() {
-
-    Enemy enemy;
-
-    while (1) {
-		enemy.Update();
-    }
-
-    return 0;
+	return 0;
 }
