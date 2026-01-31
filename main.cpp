@@ -1,61 +1,40 @@
-#include <iostream>
+#include <cstdio>
+
 using namespace std;
 
-class Enemy {
+class Animal {
 public:
-    void Update();   // 状態の更新
-
-    void Approach(); // 接近
-    void Attack();   // 攻撃
-    void Retreat();  // 離脱
-
-    // 関数ポインタテーブル
-    static void (Enemy::* table[])();
-
-private:
-    int index = 0; // 関数テーブルのインデックス
+    // 鳴く関数（純粋仮想関数）
+    virtual void sound() const = 0;
 };
 
-void Enemy::Approach() {
-    cout << "敵が接近！" << endl;
-}
 
-void Enemy::Attack() {
-    cout << "敵が攻撃！" << endl;
-}
-
-void Enemy::Retreat() {
-    cout << "敵が離脱！" << endl;
-}
-
-void Enemy::Update() {
-
-    // 関数テーブルから関数を実行
-    (this->*table[index])();
-
-    cout << "次の状態に移行 (0: はい、 他: いいえ)";
-    int input;
-    cin >> input;
-
-    if (input == 0) {
-        index = (index + 1) % 3;
+class Dog : public Animal {
+public:
+    void sound() const override {
+        printf("イヌ鳴き声：ワン\n");
     }
-}
+};
 
-// メンバ関数ポインタテーブル
-void (Enemy::* Enemy::table[])() = {
-    &Enemy::Approach, // インデックス0
-    &Enemy::Attack,   // インデックス1
-    &Enemy::Retreat   // インデックス2
+
+class Cat : public Animal {
+public:
+    void sound() const override {
+        printf("ネコ鳴き声:ニャー\n");
+    }
 };
 
 int main() {
 
-    Enemy enemy;
+    Animal* animal1 = new Dog();
+    Animal* animal2 = new Cat();
 
-    while (1) {
-		enemy.Update();
-    }
+    animal1->sound();
+    animal2->sound();
+
+    delete animal1;
+    delete animal2;
 
     return 0;
 }
+
