@@ -1,40 +1,24 @@
-#include <cstdio>
+#include <iostream>
+#include <thread>
 
 using namespace std;
 
-class Animal {
-public:
-    // 鳴く関数（純粋仮想関数）
-    virtual void sound() const = 0;
-};
-
-
-class Dog : public Animal {
-public:
-    void sound() const override {
-        printf("イヌ鳴き声：ワン\n");
-    }
-};
-
-
-class Cat : public Animal {
-public:
-    void sound() const override {
-        printf("ネコ鳴き声:ニャー\n");
-    }
-};
+void PrintThread(uint32_t num) {
+	cout << "thread" << num << endl;
+}
 
 int main() {
 
-    Animal* animal1 = new Dog();
-    Animal* animal2 = new Cat();
+	// �}���`�X���b�h�ł͂���
+	thread t1(PrintThread, 1);
+	t1.join();
 
-    animal1->sound();
-    animal2->sound();
+	thread t2(PrintThread, 2);
+	t2.join();
 
-    delete animal1;
-    delete animal2;
+	thread t3(PrintThread, 3);
+	t3.join();
 
-    return 0;
+	return 0;
 }
 
